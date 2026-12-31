@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ARIYAN AI</title>
+<style>
+:root{--bg:#080c19;--panel:#10182a;--line:#22314d;--cyan:#55d9ef;--muted:#91a0ba}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 12%,#172846 0,#080c19 48%);color:#f4f7ff;font-family:Arial,"Noto Sans Bengali",sans-serif;min-height:100vh}
+header{height:66px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1b2941;background:#080c19d9}
+.brand{font-weight:800;letter-spacing:2px;font-size:18px}.brand span{color:var(--cyan)}.status{font-size:11px;color:#7fe3c0;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:#55e0a2;border-radius:50%;box-shadow:0 0 10px #55e0a2}
+main{max-width:680px;margin:auto;padding:22px 16px 120px}.hero{text-align:center;padding:26px 0 18px}
+.orb{height:142px;width:142px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#4bdef0 0,#1d7096 28%,#142c50 55%,#10182a 70%);box-shadow:0 0 25px #2bc8e955,0 0 70px #17649b44;position:relative}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid #53d9ef77;border-radius:50%;inset:-10px}.orb:after{inset:-20px;border-color:#53d9ef33}.orb b{font-size:38px;color:#061321;text-shadow:0 1px #a9f5ff}
+h1{font-size:24px;margin:5px 0 7px;letter-spacing:1px} .sub{font-size:13px;color:var(--muted);line-height:1.6}
+.card{background:linear-gradient(145deg,#121e34,#0d1526);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:18px;box-shadow:0 12px 35px #0003}
+.cardtitle{font-size:12px;color:#91a7c8;letter-spacing:1.5px;margin-bottom:12px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.q{background:#111f35;border:1px solid #263b5d;border-radius:12px;padding:13px;color:#e8f3ff;text-align:left;font-size:13px}
+.q span{display:block;font-size:19px;margin-bottom:7px}.chat{min-height:120px;max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{padding:11px 13px;border-radius:13px;max-width:88%;font-size:14px;line-height:1.55;white-space:pre-wrap}.bot{background:#182945;border:1px solid #2a4569;align-self:flex-start}.user{background:#075c76;align-self:flex-end}
+.composer{position:fixed;bottom:0;left:0;right:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#080c19ee;border-top:1px solid #1c2a43;backdrop-filter:blur(12px)}
+.inputrow{max-width:680px;margin:auto;display:flex;gap:8px}.inputrow input{min-width:0;flex:1;background:#111b2e;border:1px solid #2a3a57;border-radius:14px;padding:14px;color:white;font-size:14px;outline:none}.btn{border:0;border-radius:13px;background:linear-gradient(135deg,#45d5eb,#2587bd);color:#041421;font-weight:700;padding:0 16px;font-size:18px}.mic{background:#1b2b45;color:#8beaff;border:1px solid #345071}.hint{text-align:center;color:#65758f;font-size:10px;margin-top:7px}
+</style></head><body>
+<header><div class="brand">ARIYAN <span>AI</span></div><div class="status"><i class="dot"></i> ASSISTANT READY</div></header>
+<main>
+<section class="hero"><div class="orb"><b>A</b></div><h1>হ্যালো, আমি ARIYAN AI</h1><div class="sub">তোমার স্মার্ট সহকারী। নিচে লিখে বা মাইক্রোফোনে কথা বলে শুরু করো।</div></section>
+<section class="card"><div class="cardtitle">QUICK ACTIONS</div><div class="quick">
+<button class="q" onclick="preset('আজকের দিনের জন্য একটি পরিকল্পনা বানাও')"><span>◷</span>দিনের পরিকল্পনা</button>
+<button class="q" onclick="preset('বাংলায় একটি সুন্দর বার্তা লিখে দাও')"><span>✎</span>বার্তা লিখুন</button>
+<button class="q" onclick="preset('ইংরেজি শেখার সহজ উপায় বলো')"><span>文</span>ইংরেজি শিখি</button>
+<button class="q" onclick="preset('আমাকে একটি মজার তথ্য বলো')"><span>✦</span>মজার তথ্য</button>
+</div></section>
+<section class="card"><div class="cardtitle">CONVERSATION</div><div class="chat" id="chat"><div class="msg bot">আমি প্রস্তুত। কীভাবে সাহায্য করতে পারি?</div></div></section>
+</main>
+<div class="composer"><div class="inputrow"><button class="btn mic" onclick="listen()" aria-label="Voice">🎙</button><input id="prompt" placeholder="এখানে লিখুন..." onkeydown="if(event.key==='Enter')send()"><button class="btn" onclick="send()">➤</button></div><div class="hint">ভয়েস ইনপুট ও ফোনের Text-to-Speech সমর্থিত</div></div>
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('prompt');
+function add(t,who){let d=document.createElement('div');d.className='msg '+who;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function preset(t){input.value=t;send()}
+function send(){let t=input.value.trim();if(!t)return;add(t,'user');input.value='';let reply='আমি এখন প্রাথমিক ডেমো মোডে আছি। সম্পূর্ণ AI উত্তর দেওয়ার জন্য নিরাপদ AI সার্ভার/API সংযোগ যোগ করতে হবে।';if(/হ্যালো|হাই|hello/i.test(t))reply='হ্যালো! আমি ARIYAN AI। কী নিয়ে কথা বলতে চাও?';else if(/পরিকল্পনা/.test(t))reply='আজকের কাজগুলো লিখে অগ্রাধিকার ঠিক করো, মাঝখানে বিরতি রাখো, আর দিনের শেষে কাজগুলো পর্যালোচনা করো।';else if(/বার্তা/.test(t))reply='অবশ্যই—কাকে এবং কী বিষয়ে বার্তা পাঠাতে চাও তা লিখে দাও।';else if(/ইংরেজি/.test(t))reply='প্রতিদিন অল্প করে নতুন শব্দ শেখো, সহজ বাক্য তৈরি করো এবং শুনে শুনে উচ্চারণ অনুশীলন করো।';else if(/তথ্য/.test(t))reply='মজার তথ্য: অক্টোপাসের তিনটি হৃদপিণ্ড থাকে।';setTimeout(()=>{add(reply,'bot')},250)}
+function listen(){if(window.Android)Android.listen();else add('এই ব্রাউজারে ভয়েস ইনপুট পাওয়া যাচ্ছে না।','bot')}
+function voiceResult(s){if(s && s!=='এই ডিভাইসে ভয়েস রিকগনিশন পাওয়া যায়নি।' && s!=='ভয়েস বোঝা যায়নি, আবার চেষ্টা করো।'){input.value=s;send()}else add(s,'bot')}
+</script></body></html>
